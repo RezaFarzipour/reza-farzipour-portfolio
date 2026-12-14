@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portfolio architecture
+- Keep the existing TanStack file router; project detail pages use `/projects/$slug` to preserve SSR, typed navigation, and scroll restoration.
+- Keep the four project records and profile links in `src/data/projects.ts`; case-study layouts render this typed data so new projects need no redesign.
+- Shared navigation, contact, and footer live in `src/components/portfolio`; mount the header and footer around the root outlet for consistent navigation.
+- Define portfolio colors and typography in `src/styles.css`; use semantic tokens in components to maintain a coherent dark design.
+- Product previews are HTML/CSS illustrations, explicitly labeled as such; never imply that they are actual production screenshots.
+- Use uploaded resume asset pointers for downloads; missing destinations must be clearly identified rather than linked to guessed URLs.

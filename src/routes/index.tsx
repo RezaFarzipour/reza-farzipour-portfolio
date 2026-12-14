@@ -1,23 +1,33 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { ArrowRight, ArrowUpRight, Braces, ChevronRight, Code2, GitPullRequest, Layers3 } from 'lucide-react';
+import { Contact, PortraitPlaceholder, ResumeButton, ScrollCue, SectionHeading, SocialLinks } from '@/components/portfolio/site';
+import { ProjectPreview } from '@/components/portfolio/project-preview';
+import { projects } from '@/data/projects';
+export const Route = createFileRoute('/')({
+  head: () => ({ meta: [
+    { title: 'Reza Farzipour — Frontend Engineer' },
+    { name: 'description', content: 'Frontend engineer with 4+ years of experience building scalable, high-performance web applications. Explore engineering case studies and remote opportunities.' },
+    { property: 'og:title', content: 'Reza Farzipour — Frontend Engineer' },
+    { property: 'og:description', content: 'Thoughtful interfaces. Solid engineering. React, TypeScript, frontend architecture, and performance optimization.' },
+    { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' },
+  ] }),
   component: Index,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const skills = [
+  { title: 'Frontend', icon: Code2, items: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Tailwind CSS', 'Material UI', 'shadcn/ui'] },
+  { title: 'State & data', icon: Layers3, items: ['Redux Toolkit', 'RTK Query', 'TanStack Query', 'Zustand'] },
+  { title: 'Backend & database', icon: Braces, items: ['Node.js', 'Express.js', 'PostgreSQL', 'Prisma', 'Drizzle ORM'] },
+  { title: 'Engineering', icon: GitPullRequest, items: ['Web Workers', 'IndexedDB', 'Performance Optimization', 'Frontend Architecture', 'REST APIs', 'WebSockets', 'Internationalization'] },
+  { title: 'Tools & deployment', icon: Code2, items: ['Git', 'GitHub', 'GitLab', 'Docker', 'Vercel'] },
+];
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  return <main id="main-content" className="container">
+    <section className="hero" aria-labelledby="hero-title"><div className="hero-copy"><div className="availability"><span /> Open to Remote Opportunities</div><div className="hero-kicker">REZA FARZIPOUR / FRONTEND ENGINEER</div><h1 id="hero-title">Building scalable,<br /><span>high-performance</span><br />web applications<span className="hero-dot">.</span></h1><p>I’m Reza, a Frontend Engineer with 4+ years of experience turning complex problems into thoughtful digital experiences.</p><p className="hero-detail">React. Next.js. TypeScript. A focus on architecture,<br className="desktop-break" /> performance, and the details that make a difference.</p><div className="hero-buttons"><Link to="/" hash="projects" className="button button-primary">Explore My Work <ArrowUpRight size={17} /></Link><ResumeButton subtle /></div><SocialLinks /></div><div className="hero-visual"><PortraitPlaceholder /><div className="hero-visual-note"><span className="note-line" /> GOOD SOFTWARE IS BUILT WITH INTENTION.</div></div><ScrollCue /><span className="hero-location">AVAILABLE WORLDWIDE <span>↗</span></span></section>
+    <section className="highlights" aria-label="Professional highlights">{[{ value: '4+', label: 'Years of experience', detail: 'Building for the web' }, { value: '74.6%', label: 'Faster file indexing', detail: 'Performance, measured' }, { value: '129,621', label: 'Files in one benchmark', detail: 'Engineered for scale' }, { value: '4-person', label: 'Frontend team coordinated', detail: 'Leading through collaboration' }].map(item => <div key={item.value}><strong>{item.value}</strong><span>{item.label}</span><small>{item.detail}</small></div>)}</section>
+    <section id="projects" className="section projects-section"><SectionHeading number="01" label="Selected work" title="Engineering in practice."><p>A few things I’ve built, optimized, and learned from.<br />Real challenges. Considered solutions.</p></SectionHeading><div className="project-grid">{projects.map((project, i) => <Link className={`project-card project-${i + 1}`} key={project.slug} to="/projects/$slug" params={{ slug: project.slug }} preload="intent" aria-label={`View case study: ${project.name}`}><ProjectPreview type={project.preview} /><div className="project-info"><div className="project-meta"><span>0{i + 1} / {project.category}</span>{project.status === 'In Development' && <span className="development-badge">In Development</span>}<ArrowUpRight size={21} /></div><h3>{project.name}</h3><p>{project.description}</p><div className="project-stack">{project.stack.slice(0, 4).map(tech => <span key={tech}>{tech}</span>)}{project.stack.length > 4 && <span>+{project.stack.length - 4}</span>}</div><div className="project-bottom"><span>{project.achievement}</span><span>View Case Study <ArrowRight size={13} /></span></div></div></Link>)}</div><div className="work-note"><span className="tiny-square" /> Product previews are illustrative. Case studies focus on the engineering behind them.</div></section>
+    <section id="about" className="section about-section"><SectionHeading number="02" label="A little about me" title="Good interfaces start with<br />good engineering." /><div className="about-grid"><div className="about-statement">I care about what’s<br />under the surface<span>.</span></div><div className="about-copy"><p>I’m a frontend engineer who enjoys the space where complex problems meet clear, usable interfaces. Over the past four years, I’ve worked on enterprise applications, e-commerce experiences, and performance-intensive browser systems.</p><p>My approach is grounded in scalable architecture, maintainable code, and deliberate technical decisions. I work closely with backend and product teams to turn requirements into interfaces that hold up beyond the first release.</p><p>I also believe that better software comes from better collaboration—through code reviews, mentoring, and creating room for a team to do its best work.</p><div className="about-principles"><span><ChevronRight size={13} /> Performance with purpose</span><span><ChevronRight size={13} /> Clarity over complexity</span><span><ChevronRight size={13} /> Built to be maintained</span></div></div></div></section>
+    <section id="experience" className="section experience-section"><SectionHeading number="03" label="Professional experience" title="Building. Improving. Leading."><p>4+ years of hands-on frontend engineering,<br />with collaboration at the center.</p></SectionHeading><div className="experience-grid"><div className="experience-aside"><span className="eyebrow">THE THROUGHLINE</span><p>From complex interfaces<br />to stronger teams.</p><span className="pending-caption">Experience drawn from my resume.<br />Current company name to be added.</span></div><div className="timeline"><article><div className="timeline-top"><span className="timeline-dot" /><div><h3>Frontend Team Lead</h3><span className="placeholder-label">[Current company name]</span></div><span className="placeholder-label">Jul 2026 — Present</span></div><ul><li>Leading a four-person frontend team, coordinating assignments, reviewing code, and supporting frontend interns.</li><li>Redesigned file indexing with a shared worker pool, an in-memory queue, and double-buffered IndexedDB writes with backpressure.</li><li>Developing enterprise search, analytical dashboards, and multilingual features in Persian, Arabic, and English.</li></ul><div className="previous-role"><span>Previously: Frontend Engineer</span><span>Apr — Jun 2026</span></div></article><article><div className="timeline-top"><span className="timeline-dot" /><div><h3>Frontend Engineer</h3><span className="placeholder-label">Yinghaico · Full-time, on-site</span></div><span className="placeholder-label">Mar 2025 — Feb 2026</span></div><ul><li>Contributed to frontend architecture, UI development, and backend API integration across client applications.</li><li>Improved ERP dashboard rendering through refined Redux selectors, local state, and targeted memoization.</li><li>Collaborated on three corporate websites and a shared admin panel; achieved Lighthouse Performance scores above 80.</li></ul></article><article><div className="timeline-top"><span className="timeline-dot" /><div><h3>Frontend Developer</h3><span className="placeholder-label">AdliKara · Hybrid</span></div><span className="placeholder-label">Jan 2023 — Dec 2024</span></div><ul><li>Developed customer and admin interfaces for a gold trading platform.</li><li>Built a clinic booking experience with separate admin, reception, and customer dashboards.</li><li>Implemented form validation, authentication flows, and role-based page access.</li></ul></article></div></div></section>
+    <section id="skills" className="section skills-section"><SectionHeading number="04" label="Technical toolkit" title="The right tools. A strong foundation."><p>Technologies I work with, organized<br />by the problems they help solve.</p></SectionHeading><div className="skills-grid">{skills.map(({ title, icon: Icon, items }, i) => <div className={`skill-group skill-group-${i}`} key={title}><div className="skill-heading"><Icon size={19} /><h3>{title}</h3><span>0{i + 1}</span></div><div className="skill-tags">{items.map(item => <span key={item}>{item}</span>)}</div></div>)}</div></section>
+    <Contact />
+  </main>;
 }
